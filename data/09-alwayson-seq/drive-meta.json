@@ -1,0 +1,17 @@
+{
+ "mode": "always-on",
+ "run": "09-alwayson-seq",
+ "agents": [
+  "k8s-tutor"
+ ],
+ "aonPrefix": "aon",
+ "idleMeanS": 10,
+ "thinkMeanS": 15,
+ "turnsMean": 1,
+ "longShare": 0.5,
+ "durationS": 300,
+ "maxTurns": 30,
+ "pollActorsMs": 0,
+ "startedAt": "2026-12-10T17:39:57.949Z",
+ "context": "kind-substrate-day-ga"
+}

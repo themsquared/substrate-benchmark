@@ -1,0 +1,474 @@
+{
+ "run": "06-alwayson-python-p2",
+ "mode": "always-on",
+ "dir": "data/06-alwayson-python-p2",
+ "agents": 13,
+ "pattern": {
+  "idleMeanS": 20,
+  "thinkMeanS": 8,
+  "turnsMean": 3,
+  "longShare": 0.5
+ },
+ "elapsedS": 720,
+ "activeShare": 0.1499,
+ "meanInFlight": 1.949,
+ "turns": {
+  "total": 699,
+  "ok": 699,
+  "failed": 0,
+  "inputRequired": 0,
+  "latencyMs": {
+   "n": 699,
+   "mean": 2007.1,
+   "p50": 1412,
+   "p95": 4849,
+   "max": 10333
+  },
+  "retried": 0,
+  "byKind": {
+   "quick": {
+    "n": 121,
+    "mean": 994.8,
+    "p50": 962,
+    "p95": 1170,
+    "max": 6370
+   },
+   "long": {
+    "n": 128,
+    "mean": 4262.2,
+    "p50": 4420,
+    "p95": 5082,
+    "max": 10333
+   },
+   "follow": {
+    "n": 450,
+    "mean": 1637.9,
+    "p50": 1385,
+    "p95": 4230,
+    "max": 7450
+   }
+  },
+  "errors": [],
+  "peakInFlight": 7
+ },
+ "substrateControlPlane": {
+  "pods": [
+   "ate-idp-server-85cfb75cfb-f6x66",
+   "atenet-router-556c5ff957-gf9tb",
+   "rustfs-545745bdf6-v6ph4",
+   "ate-api-server-776cd6fb4c-lm2h9",
+   "ate-controller-84d4d99bbb-wljxt",
+   "atenet-egress-787d98dc77-blkfg",
+   "ate-api-server-776cd6fb4c-zkmkd",
+   "ate-idp-server-85cfb75cfb-pklpk",
+   "k8s-credential-provider-6946fd687c-twk6z"
+  ],
+  "spec": {
+   "reqCpuM": 460,
+   "reqMemMi": 1216,
+   "limCpuM": 10500,
+   "limMemMi": 5888
+  },
+  "use": {
+   "samples": 143,
+   "cpuM": {
+    "n": 143,
+    "mean": 22.3,
+    "p50": 20.6,
+    "p95": 27.6,
+    "max": 53.8
+   },
+   "wsMi": {
+    "n": 143,
+    "mean": 555.6,
+    "p50": 594.4,
+    "p95": 627.5,
+    "max": 628
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 15.7,
+   "windowS": 710.1
+  }
+ },
+ "substrateDaemonSet": {
+  "pods": [
+   "atelet-jxckk"
+  ],
+  "spec": {
+   "reqCpuM": 50,
+   "reqMemMi": 256,
+   "limCpuM": 2000,
+   "limMemMi": 1024
+  },
+  "use": {
+   "samples": 143,
+   "cpuM": {
+    "n": 143,
+    "mean": 1.3,
+    "p50": 1.2,
+    "p95": 2.5,
+    "max": 3.3
+   },
+   "wsMi": {
+    "n": 143,
+    "mean": 91.5,
+    "p50": 85.7,
+    "p95": 107.6,
+    "max": 107.7
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 0.9,
+   "windowS": 710.1
+  }
+ },
+ "kagentControlPlane": {
+  "pods": [
+   "kagent-controller-7fb69fcb7-jqh9m",
+   "kagent-postgresql-566dbb9bc5-tphhk",
+   "kagent-ui-bc59d5bbc-7tzmn"
+  ],
+  "spec": {
+   "reqCpuM": 450,
+   "reqMemMi": 640,
+   "limCpuM": 3500,
+   "limMemMi": 2048
+  },
+  "use": {
+   "samples": 143,
+   "cpuM": {
+    "n": 143,
+    "mean": 19.3,
+    "p50": 18.7,
+    "p95": 23.3,
+    "max": 27.9
+   },
+   "wsMi": {
+    "n": 143,
+    "mean": 326.4,
+    "p50": 338.7,
+    "p95": 345.7,
+    "max": 346
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 13.7,
+   "windowS": 710.1
+  }
+ },
+ "components": {
+  "kagent/kagent-postgresql": {
+   "pods": 1,
+   "cpuMMean": 16.6,
+   "wsMiMean": 208.4,
+   "cpuSeconds": 11.8,
+   "cpuSecondsPerTurn": 0.017
+  },
+  "ate-system/ate-api-server": {
+   "pods": 2,
+   "cpuMMean": 15.5,
+   "wsMiMean": 114.4,
+   "cpuSeconds": 11,
+   "cpuSecondsPerTurn": 0.016
+  },
+  "kagent/kagent-controller": {
+   "pods": 1,
+   "cpuMMean": 2.7,
+   "wsMiMean": 115.2,
+   "cpuSeconds": 1.9,
+   "cpuSecondsPerTurn": 0.003
+  },
+  "ate-system/rustfs": {
+   "pods": 1,
+   "cpuMMean": 1.9,
+   "wsMiMean": 301,
+   "cpuSeconds": 1.2,
+   "cpuSecondsPerTurn": 0.002
+  },
+  "ate-system/atenet-egress": {
+   "pods": 1,
+   "cpuMMean": 1.7,
+   "wsMiMean": 19.5,
+   "cpuSeconds": 1.2,
+   "cpuSecondsPerTurn": 0.002
+  },
+  "ate-system/atelet": {
+   "pods": 1,
+   "cpuMMean": 1.3,
+   "wsMiMean": 91.5,
+   "cpuSeconds": 0.9,
+   "cpuSecondsPerTurn": 0.001
+  },
+  "ate-system/atenet-router": {
+   "pods": 1,
+   "cpuMMean": 1.1,
+   "wsMiMean": 24.5,
+   "cpuSeconds": 0.8,
+   "cpuSecondsPerTurn": 0.001
+  },
+  "ate-system/ate-controller": {
+   "pods": 1,
+   "cpuMMean": 1,
+   "wsMiMean": 47.4,
+   "cpuSeconds": 0.7,
+   "cpuSecondsPerTurn": 0.001
+  },
+  "ate-system/ate-idp-server": {
+   "pods": 2,
+   "cpuMMean": 0.9,
+   "wsMiMean": 23.6,
+   "cpuSeconds": 0.6,
+   "cpuSecondsPerTurn": 0.001
+  },
+  "ate-system/k8s-credential-provider": {
+   "pods": 1,
+   "cpuMMean": 0.2,
+   "wsMiMean": 25.1,
+   "cpuSeconds": 0.1,
+   "cpuSecondsPerTurn": 0
+  },
+  "kagent/kagent-ui": {
+   "pods": 1,
+   "cpuMMean": 0,
+   "wsMiMean": 2.9,
+   "cpuSeconds": 0,
+   "cpuSecondsPerTurn": 0
+  }
+ },
+ "node": {
+  "cpuM": {
+   "n": 143,
+   "mean": 308.7,
+   "p50": 302.5,
+   "p95": 398.3,
+   "max": 496.1
+  },
+  "wsMi": {
+   "n": 143,
+   "mean": 6232.6,
+   "p50": 6294.4,
+   "p95": 6322.8,
+   "max": 6328.9
+  }
+ },
+ "alwaysOnByRuntime": {
+  "go": {
+   "runtime": "go",
+   "driven": false,
+   "pods": 13,
+   "perPodSpec": {
+    "reqCpuM": 100,
+    "reqMemMi": 384,
+    "limCpuM": 2000,
+    "limMemMi": 1024,
+    "image": "ghcr.io/kagent-dev/kagent/golang-adk:0.10.5"
+   },
+   "idle": {
+    "cpuM": {
+     "n": 1859,
+     "mean": 0.1,
+     "p50": 0.1,
+     "p95": 0.5,
+     "max": 1.5
+    },
+    "wsMi": {
+     "n": 1859,
+     "mean": 15.7,
+     "p50": 15.7,
+     "p95": 19.3,
+     "max": 20.5
+    },
+    "perPodMeanWsMi": {
+     "n": 13,
+     "mean": 15.7,
+     "p50": 15.9,
+     "p95": 19.3,
+     "max": 19.3
+    }
+   },
+   "active": {
+    "cpuM": null,
+    "wsMi": null
+   },
+   "allPods": {
+    "samples": 143,
+    "cpuM": {
+     "n": 143,
+     "mean": 1.7,
+     "p50": 1.4,
+     "p95": 3.6,
+     "max": 5.6
+    },
+    "wsMi": {
+     "n": 143,
+     "mean": 204.2,
+     "p50": 202.5,
+     "p95": 210,
+     "max": 219.7
+    }
+   },
+   "cpu": {
+    "cpuSeconds": 1.2,
+    "windowS": 710.1
+   },
+   "cpuSecondsPerTurn": null
+  },
+  "python": {
+   "runtime": "python",
+   "driven": true,
+   "pods": 13,
+   "perPodSpec": {
+    "reqCpuM": 100,
+    "reqMemMi": 384,
+    "limCpuM": 2000,
+    "limMemMi": 1024,
+    "image": "ghcr.io/kagent-dev/kagent/app:0.10.5"
+   },
+   "idle": {
+    "cpuM": {
+     "n": 43,
+     "mean": 1.3,
+     "p50": 1.3,
+     "p95": 1.4,
+     "max": 1.5
+    },
+    "wsMi": {
+     "n": 43,
+     "mean": 236.6,
+     "p50": 237.9,
+     "p95": 243.8,
+     "max": 243.8
+    },
+    "perPodMeanWsMi": {
+     "n": 9,
+     "mean": 236.1,
+     "p50": 234.4,
+     "p95": 242.8,
+     "max": 242.8
+    }
+   },
+   "active": {
+    "cpuM": {
+     "n": 1374,
+     "mean": 5.8,
+     "p50": 5.4,
+     "p95": 11.9,
+     "max": 24.9
+    },
+    "wsMi": {
+     "n": 1374,
+     "mean": 241.3,
+     "p50": 241.6,
+     "p95": 245.7,
+     "max": 252.4
+    }
+   },
+   "allPods": {
+    "samples": 143,
+    "cpuM": {
+     "n": 143,
+     "mean": 63.9,
+     "p50": 60.7,
+     "p95": 96.4,
+     "max": 149.9
+    },
+    "wsMi": {
+     "n": 143,
+     "mean": 3135.1,
+     "p50": 3142,
+     "p95": 3174.4,
+     "max": 3180.4
+    }
+   },
+   "cpu": {
+    "cpuSeconds": 45.5,
+    "windowS": 710.1
+   },
+   "cpuSecondsPerTurn": 0.065
+  }
+ },
+ "alwaysOn": {
+  "runtime": "python",
+  "driven": true,
+  "pods": 13,
+  "perPodSpec": {
+   "reqCpuM": 100,
+   "reqMemMi": 384,
+   "limCpuM": 2000,
+   "limMemMi": 1024,
+   "image": "ghcr.io/kagent-dev/kagent/app:0.10.5"
+  },
+  "idle": {
+   "cpuM": {
+    "n": 43,
+    "mean": 1.3,
+    "p50": 1.3,
+    "p95": 1.4,
+    "max": 1.5
+   },
+   "wsMi": {
+    "n": 43,
+    "mean": 236.6,
+    "p50": 237.9,
+    "p95": 243.8,
+    "max": 243.8
+   },
+   "perPodMeanWsMi": {
+    "n": 9,
+    "mean": 236.1,
+    "p50": 234.4,
+    "p95": 242.8,
+    "max": 242.8
+   }
+  },
+  "active": {
+   "cpuM": {
+    "n": 1374,
+    "mean": 5.8,
+    "p50": 5.4,
+    "p95": 11.9,
+    "max": 24.9
+   },
+   "wsMi": {
+    "n": 1374,
+    "mean": 241.3,
+    "p50": 241.6,
+    "p95": 245.7,
+    "max": 252.4
+   }
+  },
+  "allPods": {
+   "samples": 143,
+   "cpuM": {
+    "n": 143,
+    "mean": 63.9,
+    "p50": 60.7,
+    "p95": 96.4,
+    "max": 149.9
+   },
+   "wsMi": {
+    "n": 143,
+    "mean": 3135.1,
+    "p50": 3142,
+    "p95": 3174.4,
+    "max": 3180.4
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 45.5,
+   "windowS": 710.1
+  },
+  "cpuSecondsPerTurn": 0.065
+ },
+ "substrateHistograms": {
+  "note": "histogram deltas over the run (after minus before); quantiles interpolated inside Prometheus buckets",
+  "lifecycle": {},
+  "scheduler": {},
+  "restorePhases": {},
+  "checkpointPhases": {},
+  "routerRoute": {},
+  "snapshotFilesKiB": {},
+  "snapshotBytesPerCheckpointKiB": null
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "mode": "substrate",
+ "run": "08-substrate-seq",
+ "agents": [
+  "k8s-tutor"
+ ],
+ "aonPrefix": null,
+ "idleMeanS": 10,
+ "thinkMeanS": 15,
+ "turnsMean": 1,
+ "longShare": 0.5,
+ "durationS": 300,
+ "maxTurns": 30,
+ "pollActorsMs": 1000,
+ "startedAt": "2026-12-10T17:34:21.850Z",
+ "context": "kind-substrate-day-ga",
+ "endedAt": "2026-12-10T17:39:22.039Z",
+ "elapsedS": 300.2,
+ "turnsStarted": 22,
+ "ok": 22,
+ "failed": 0,
+ "meanInFlight": 0.082,
+ "activeShare": 0.082
+}

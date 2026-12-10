@@ -1,0 +1,25 @@
+[
+ {
+  "name": "substrate-day-ga-control-plane",
+  "allocatable": {
+   "cpu": "12",
+   "ephemeral-storage": "315877490688",
+   "hugepages-1Gi": "0",
+   "hugepages-2Mi": "0",
+   "hugepages-32Mi": "0",
+   "hugepages-64Ki": "0",
+   "memory": "32810676Ki",
+   "pods": "110"
+  },
+  "capacity": {
+   "cpu": "12",
+   "ephemeral-storage": "315877490688",
+   "hugepages-1Gi": "0",
+   "hugepages-2Mi": "0",
+   "hugepages-32Mi": "0",
+   "hugepages-64Ki": "0",
+   "memory": "32810676Ki",
+   "pods": "110"
+  }
+ }
+]

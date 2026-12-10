@@ -1,0 +1,29 @@
+{
+ "mode": "substrate",
+ "run": "07-substrate-p3-w2",
+ "agents": [
+  "capacity-planner",
+  "cert-warden",
+  "chaos-probe",
+  "cost-warden",
+  "doc-curator",
+  "drift-sentinel",
+  "incident-scribe",
+  "k8s-tutor",
+  "log-whisperer",
+  "patch-smith",
+  "postmortem-coach",
+  "release-notary",
+  "slo-auditor"
+ ],
+ "aonPrefix": null,
+ "idleMeanS": 5,
+ "thinkMeanS": 5,
+ "turnsMean": 3,
+ "longShare": 0.5,
+ "durationS": 480,
+ "maxTurns": 700,
+ "pollActorsMs": 1000,
+ "startedAt": "2026-12-10T17:24:53.735Z",
+ "context": "kind-substrate-day-ga"
+}

@@ -1,0 +1,462 @@
+{
+ "run": "09-alwayson-seq",
+ "mode": "always-on",
+ "dir": "bench/data/09-alwayson-seq",
+ "agents": 1,
+ "pattern": {
+  "idleMeanS": 10,
+  "thinkMeanS": 15,
+  "turnsMean": 1,
+  "longShare": 0.5
+ },
+ "elapsedS": 250.7,
+ "activeShare": 0.1037,
+ "meanInFlight": 0.104,
+ "turns": {
+  "total": 30,
+  "ok": 30,
+  "failed": 0,
+  "inputRequired": 0,
+  "latencyMs": {
+   "n": 30,
+   "mean": 866.4,
+   "p50": 888,
+   "p95": 974,
+   "max": 1185
+  },
+  "retried": 0,
+  "byKind": {
+   "quick": {
+    "n": 30,
+    "mean": 866.4,
+    "p50": 888,
+    "p95": 974,
+    "max": 1185
+   },
+   "long": null,
+   "follow": null
+  },
+  "errors": [],
+  "peakInFlight": 1
+ },
+ "substrateControlPlane": {
+  "pods": [
+   "ate-api-server-776cd6fb4c-zkmkd",
+   "rustfs-545745bdf6-v6ph4",
+   "atenet-router-556c5ff957-gf9tb",
+   "ate-idp-server-85cfb75cfb-f6x66",
+   "atenet-egress-787d98dc77-blkfg",
+   "ate-api-server-776cd6fb4c-lm2h9",
+   "ate-controller-84d4d99bbb-wljxt",
+   "k8s-credential-provider-6946fd687c-twk6z",
+   "ate-idp-server-85cfb75cfb-pklpk"
+  ],
+  "spec": {
+   "reqCpuM": 460,
+   "reqMemMi": 1216,
+   "limCpuM": 10500,
+   "limMemMi": 5888
+  },
+  "use": {
+   "samples": 50,
+   "cpuM": {
+    "n": 50,
+    "mean": 21.1,
+    "p50": 20.1,
+    "p95": 27.5,
+    "max": 28.5
+   },
+   "wsMi": {
+    "n": 50,
+    "mean": 525.8,
+    "p50": 528.3,
+    "p95": 529.3,
+    "max": 529.3
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 5.2,
+   "windowS": 245
+  }
+ },
+ "substrateDaemonSet": {
+  "pods": [
+   "atelet-jxckk"
+  ],
+  "spec": {
+   "reqCpuM": 50,
+   "reqMemMi": 256,
+   "limCpuM": 2000,
+   "limMemMi": 1024
+  },
+  "use": {
+   "samples": 50,
+   "cpuM": {
+    "n": 50,
+    "mean": 1.1,
+    "p50": 0.9,
+    "p95": 1.8,
+    "max": 6
+   },
+   "wsMi": {
+    "n": 50,
+    "mean": 102,
+    "p50": 97.8,
+    "p95": 110.4,
+    "max": 110.4
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 0.2,
+   "windowS": 245
+  }
+ },
+ "kagentControlPlane": {
+  "pods": [
+   "kagent-controller-7fb69fcb7-jqh9m",
+   "kagent-postgresql-566dbb9bc5-tphhk",
+   "kagent-ui-bc59d5bbc-7tzmn"
+  ],
+  "spec": {
+   "reqCpuM": 450,
+   "reqMemMi": 640,
+   "limCpuM": 3500,
+   "limMemMi": 2048
+  },
+  "use": {
+   "samples": 50,
+   "cpuM": {
+    "n": 50,
+    "mean": 19.7,
+    "p50": 19.3,
+    "p95": 23.1,
+    "max": 25.8
+   },
+   "wsMi": {
+    "n": 50,
+    "mean": 393.8,
+    "p50": 389.4,
+    "p95": 409,
+    "max": 409.1
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 4.8,
+   "windowS": 245
+  }
+ },
+ "components": {
+  "kagent/kagent-postgresql": {
+   "pods": 1,
+   "cpuMMean": 16.9,
+   "wsMiMean": 285.2,
+   "cpuSeconds": 4.1,
+   "cpuSecondsPerTurn": 0.137
+  },
+  "ate-system/ate-api-server": {
+   "pods": 2,
+   "cpuMMean": 15.7,
+   "wsMiMean": 132.1,
+   "cpuSeconds": 3.8,
+   "cpuSecondsPerTurn": 0.127
+  },
+  "kagent/kagent-controller": {
+   "pods": 1,
+   "cpuMMean": 2.8,
+   "wsMiMean": 105.7,
+   "cpuSeconds": 0.7,
+   "cpuSecondsPerTurn": 0.023
+  },
+  "ate-system/atenet-egress": {
+   "pods": 1,
+   "cpuMMean": 1.6,
+   "wsMiMean": 24.8,
+   "cpuSeconds": 0.4,
+   "cpuSecondsPerTurn": 0.013
+  },
+  "ate-system/atenet-router": {
+   "pods": 1,
+   "cpuMMean": 1.1,
+   "wsMiMean": 28.3,
+   "cpuSeconds": 0.3,
+   "cpuSecondsPerTurn": 0.01
+  },
+  "ate-system/ate-idp-server": {
+   "pods": 2,
+   "cpuMMean": 0.9,
+   "wsMiMean": 25.3,
+   "cpuSeconds": 0.2,
+   "cpuSecondsPerTurn": 0.007
+  },
+  "ate-system/ate-controller": {
+   "pods": 1,
+   "cpuMMean": 0.9,
+   "wsMiMean": 32.8,
+   "cpuSeconds": 0.2,
+   "cpuSecondsPerTurn": 0.007
+  },
+  "ate-system/atelet": {
+   "pods": 1,
+   "cpuMMean": 1.1,
+   "wsMiMean": 102,
+   "cpuSeconds": 0.2,
+   "cpuSecondsPerTurn": 0.007
+  },
+  "ate-system/rustfs": {
+   "pods": 1,
+   "cpuMMean": 0.6,
+   "wsMiMean": 254.9,
+   "cpuSeconds": 0.1,
+   "cpuSecondsPerTurn": 0.003
+  },
+  "ate-system/k8s-credential-provider": {
+   "pods": 1,
+   "cpuMMean": 0.2,
+   "wsMiMean": 27.5,
+   "cpuSeconds": 0.1,
+   "cpuSecondsPerTurn": 0.003
+  },
+  "kagent/kagent-ui": {
+   "pods": 1,
+   "cpuMMean": 0,
+   "wsMiMean": 2.9,
+   "cpuSeconds": 0,
+   "cpuSecondsPerTurn": 0
+  }
+ },
+ "node": {
+  "cpuM": {
+   "n": 50,
+   "mean": 254.9,
+   "p50": 251,
+   "p95": 304.2,
+   "max": 337.2
+  },
+  "wsMi": {
+   "n": 50,
+   "mean": 6192,
+   "p50": 6153.2,
+   "p95": 6311,
+   "max": 6313.3
+  }
+ },
+ "alwaysOnByRuntime": {
+  "go": {
+   "runtime": "go",
+   "driven": true,
+   "pods": 13,
+   "perPodSpec": {
+    "reqCpuM": 100,
+    "reqMemMi": 384,
+    "limCpuM": 2000,
+    "limMemMi": 1024,
+    "image": "ghcr.io/kagent-dev/kagent/golang-adk:0.10.5"
+   },
+   "idle": {
+    "cpuM": {
+     "n": 600,
+     "mean": 0.1,
+     "p50": 0.1,
+     "p95": 0.6,
+     "max": 1
+    },
+    "wsMi": {
+     "n": 600,
+     "mean": 15.3,
+     "p50": 15.6,
+     "p95": 16.6,
+     "max": 16.6
+    },
+    "perPodMeanWsMi": {
+     "n": 12,
+     "mean": 15.3,
+     "p50": 15.6,
+     "p95": 16.6,
+     "max": 16.6
+    }
+   },
+   "active": {
+    "cpuM": {
+     "n": 46,
+     "mean": 1.1,
+     "p50": 1.3,
+     "p95": 2.2,
+     "max": 2.2
+    },
+    "wsMi": {
+     "n": 46,
+     "mean": 21.1,
+     "p50": 21.4,
+     "p95": 21.8,
+     "max": 21.8
+    }
+   },
+   "allPods": {
+    "samples": 50,
+    "cpuM": {
+     "n": 50,
+     "mean": 2.7,
+     "p50": 2.4,
+     "p95": 4.4,
+     "max": 5.3
+    },
+    "wsMi": {
+     "n": 50,
+     "mean": 204.2,
+     "p50": 204.4,
+     "p95": 204.8,
+     "max": 204.8
+    }
+   },
+   "cpu": {
+    "cpuSeconds": 0.7,
+    "windowS": 245
+   },
+   "cpuSecondsPerTurn": 0.023
+  },
+  "python": {
+   "runtime": "python",
+   "driven": false,
+   "pods": 13,
+   "perPodSpec": {
+    "reqCpuM": 100,
+    "reqMemMi": 384,
+    "limCpuM": 2000,
+    "limMemMi": 1024,
+    "image": "ghcr.io/kagent-dev/kagent/app:0.10.5"
+   },
+   "idle": {
+    "cpuM": {
+     "n": 650,
+     "mean": 1.3,
+     "p50": 1.2,
+     "p95": 1.6,
+     "max": 3.9
+    },
+    "wsMi": {
+     "n": 650,
+     "mean": 244.6,
+     "p50": 243.8,
+     "p95": 252.4,
+     "max": 252.4
+    },
+    "perPodMeanWsMi": {
+     "n": 13,
+     "mean": 244.6,
+     "p50": 243.8,
+     "p95": 252.4,
+     "max": 252.4
+    }
+   },
+   "active": {
+    "cpuM": null,
+    "wsMi": null
+   },
+   "allPods": {
+    "samples": 50,
+    "cpuM": {
+     "n": 50,
+     "mean": 16.3,
+     "p50": 15.9,
+     "p95": 21.5,
+     "max": 23.1
+    },
+    "wsMi": {
+     "n": 50,
+     "mean": 3180,
+     "p50": 3180,
+     "p95": 3180,
+     "max": 3180.5
+    }
+   },
+   "cpu": {
+    "cpuSeconds": 4,
+    "windowS": 245
+   },
+   "cpuSecondsPerTurn": null
+  }
+ },
+ "alwaysOn": {
+  "runtime": "go",
+  "driven": true,
+  "pods": 13,
+  "perPodSpec": {
+   "reqCpuM": 100,
+   "reqMemMi": 384,
+   "limCpuM": 2000,
+   "limMemMi": 1024,
+   "image": "ghcr.io/kagent-dev/kagent/golang-adk:0.10.5"
+  },
+  "idle": {
+   "cpuM": {
+    "n": 600,
+    "mean": 0.1,
+    "p50": 0.1,
+    "p95": 0.6,
+    "max": 1
+   },
+   "wsMi": {
+    "n": 600,
+    "mean": 15.3,
+    "p50": 15.6,
+    "p95": 16.6,
+    "max": 16.6
+   },
+   "perPodMeanWsMi": {
+    "n": 12,
+    "mean": 15.3,
+    "p50": 15.6,
+    "p95": 16.6,
+    "max": 16.6
+   }
+  },
+  "active": {
+   "cpuM": {
+    "n": 46,
+    "mean": 1.1,
+    "p50": 1.3,
+    "p95": 2.2,
+    "max": 2.2
+   },
+   "wsMi": {
+    "n": 46,
+    "mean": 21.1,
+    "p50": 21.4,
+    "p95": 21.8,
+    "max": 21.8
+   }
+  },
+  "allPods": {
+   "samples": 50,
+   "cpuM": {
+    "n": 50,
+    "mean": 2.7,
+    "p50": 2.4,
+    "p95": 4.4,
+    "max": 5.3
+   },
+   "wsMi": {
+    "n": 50,
+    "mean": 204.2,
+    "p50": 204.4,
+    "p95": 204.8,
+    "max": 204.8
+   }
+  },
+  "cpu": {
+   "cpuSeconds": 0.7,
+   "windowS": 245
+  },
+  "cpuSecondsPerTurn": 0.023
+ },
+ "substrateHistograms": {
+  "note": "histogram deltas over the run (after minus before); quantiles interpolated inside Prometheus buckets",
+  "lifecycle": {},
+  "scheduler": {},
+  "restorePhases": {},
+  "checkpointPhases": {},
+  "routerRoute": {},
+  "snapshotFilesKiB": {},
+  "snapshotBytesPerCheckpointKiB": null
+ }
+}

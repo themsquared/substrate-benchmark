@@ -1,0 +1,358 @@
+{
+ "_doc": "Defaults for model.mjs. Each value is {value, kind, source}: kind is measured (data run), config (read from the cluster or a chart), or assumption (a stated choice, override it). Every one can be overridden by a flag. Profiles set requests/limits on both sides; flags override any value (node model.mjs --help is the header of model.mjs).",
+ "agents": {
+  "value": 1000,
+  "kind": "assumption",
+  "source": "worked example: 1,000 agents (--agents)"
+ },
+ "nodes": {
+  "value": 100,
+  "kind": "assumption",
+  "source": "worked example: 100 nodes, which sets the atelet DaemonSet count (--nodes)"
+ },
+ "node": {
+  "cpuM": {
+   "value": 16000,
+   "kind": "assumption",
+   "source": "16 vCPU allocatable per node; replace with your node size (--node-cpu)"
+  },
+  "memMi": {
+   "value": 65536,
+   "kind": "assumption",
+   "source": "64 GiB allocatable per node; replace with your node size (--node-mem)"
+  },
+  "fill": {
+   "value": 0.8,
+   "kind": "assumption",
+   "source": "pack nodes to 80% of allocatable requests (--fill)"
+  },
+  "maxPods": {
+   "value": 250,
+   "kind": "assumption",
+   "source": "OpenShift default kubelet maxPods is 250 (upstream Kubernetes: 110); --max-pods"
+  }
+ },
+ "sizingZ": {
+  "value": 2.326,
+  "kind": "assumption",
+  "source": "size worker slots for the 99th percentile of concurrent actors, binomial(N, a) normal approximation"
+ },
+ "scenarios": {
+  "value": [
+   0.05,
+   0.15,
+   0.3
+  ],
+  "kind": "assumption",
+  "source": "share of agents with a turn in flight at the same moment"
+ },
+ "profiles": {
+  "this-rig": {
+   "label": "kagent 0.10.5 always-on defaults vs this rig's Substrate sizing (both burstable)",
+   "alwaysOn": {
+    "requestCpuM": {
+     "value": 100,
+     "kind": "config",
+     "source": "kagent v0.10.5 default Agent Deployment requests (go/core/internal/controller/translator/agent/deployments.go getDefaultResources)"
+    },
+    "requestMemMi": {
+     "value": 384,
+     "kind": "config",
+     "source": "kagent v0.10.5 default Agent Deployment requests"
+    },
+    "limitCpuM": {
+     "value": 2000,
+     "kind": "config",
+     "source": "kagent v0.10.5 default Agent Deployment limits"
+    },
+    "limitMemMi": {
+     "value": 1024,
+     "kind": "config",
+     "source": "kagent v0.10.5 default Agent Deployment limits"
+    }
+   },
+   "substrate": {
+    "actorCpuM": {
+     "value": 1000,
+     "kind": "config",
+     "source": "kagent 1.0.0-rc3 controller runtimeDefaults cpu: 1 (actors are placed at their limits)"
+    },
+    "actorMemMi": {
+     "value": 1024,
+     "kind": "config",
+     "source": "kagent 1.0.0-rc3 controller runtimeDefaults memory: 1Gi"
+    },
+    "workerRequestCpuM": {
+     "value": 250,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.requests on the measured cluster (data/*/workerpools.json)"
+    },
+    "workerRequestMemMi": {
+     "value": 512,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.requests on the measured cluster (data/*/workerpools.json)"
+    },
+    "workerLimitCpuM": {
+     "value": 2000,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.limits on the measured cluster (data/*/workerpools.json)"
+    },
+    "workerLimitMemMi": {
+     "value": 2304,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.limits on the measured cluster (data/*/workerpools.json)"
+    }
+   }
+  },
+  "same-size": {
+   "label": "Same per-agent size on both sides, guaranteed QoS (request = limit = kagent 1.0's actor size, 1 CPU / 1 GiB)",
+   "alwaysOn": {
+    "requestCpuM": {
+     "value": 1000,
+     "kind": "assumption",
+     "source": "= kagent 1.0 actor size"
+    },
+    "requestMemMi": {
+     "value": 1024,
+     "kind": "assumption",
+     "source": "= kagent 1.0 actor size"
+    },
+    "limitCpuM": {
+     "value": 1000,
+     "kind": "assumption",
+     "source": "request = limit"
+    },
+    "limitMemMi": {
+     "value": 1024,
+     "kind": "assumption",
+     "source": "request = limit"
+    }
+   },
+   "substrate": {
+    "actorCpuM": {
+     "value": 1000,
+     "kind": "config",
+     "source": "kagent 1.0.0-rc3 controller runtimeDefaults cpu: 1 (actors are placed at their limits)"
+    },
+    "actorMemMi": {
+     "value": 1024,
+     "kind": "config",
+     "source": "kagent 1.0.0-rc3 controller runtimeDefaults memory: 1Gi"
+    },
+    "workerRequestCpuM": {
+     "value": null,
+     "kind": "assumption",
+     "source": "null = guaranteed: request = limit"
+    },
+    "workerRequestMemMi": {
+     "value": null,
+     "kind": "assumption",
+     "source": "null = guaranteed"
+    },
+    "workerLimitCpuM": {
+     "value": 2000,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.limits on the measured cluster (data/*/workerpools.json)"
+    },
+    "workerLimitMemMi": {
+     "value": 2304,
+     "kind": "config",
+     "source": "WorkerPool kagent-default spec.template.resources.limits on the measured cluster (data/*/workerpools.json)"
+    }
+   }
+  },
+  "fit-to-measured": {
+   "label": "Both sides cut down toward the measured footprint, guaranteed QoS (illustrative: these sizes were NOT run)",
+   "alwaysOn": {
+    "requestCpuM": {
+     "value": 50,
+     "kind": "assumption",
+     "source": "measured idle ~0.2m, busiest pod ~16m; 50m keeps headroom"
+    },
+    "requestMemMi": {
+     "value": 128,
+     "kind": "assumption",
+     "source": "measured working set ≤ 30 MiB; 128 MiB keeps headroom for larger prompts and tools"
+    },
+    "limitCpuM": {
+     "value": 50,
+     "kind": "assumption",
+     "source": "request = limit"
+    },
+    "limitMemMi": {
+     "value": 128,
+     "kind": "assumption",
+     "source": "request = limit"
+    }
+   },
+   "substrate": {
+    "actorCpuM": {
+     "value": 500,
+     "kind": "assumption",
+     "source": "measured ~0.25 CPU average per active actor; 500m keeps headroom"
+    },
+    "actorMemMi": {
+     "value": 256,
+     "kind": "assumption",
+     "source": "measured ≤ ~60 MiB per active actor; 256 MiB keeps headroom"
+    },
+    "workerRequestCpuM": {
+     "value": null,
+     "kind": "assumption",
+     "source": "guaranteed"
+    },
+    "workerRequestMemMi": {
+     "value": null,
+     "kind": "assumption",
+     "source": "guaranteed"
+    },
+    "workerLimitCpuM": {
+     "value": 2000,
+     "kind": "assumption",
+     "source": "4 slots of 500m"
+    },
+    "workerLimitMemMi": {
+     "value": 1088,
+     "kind": "assumption",
+     "source": "4 × 256 MiB + 64 MiB worker reserve"
+    }
+   }
+  }
+ },
+ "measured": {
+  "_baseline": "idle CPU of control plane, atelet and kagent from 03-alwayson-p1, 05-alwayson-p2, 06-alwayson-python-p2, 09-alwayson-seq",
+  "_doc": "written by fill-inputs.mjs from data: idle 01-idle; substrate 02-substrate-p1-w3, 04-substrate-p2-w3; always-on 03-alwayson-p1, 05-alwayson-p2; always-on Python 06-alwayson-python-p2",
+  "aonIdleCpuM": {
+   "value": 0.184,
+   "kind": "measured",
+   "source": "always-on pods with no turn in the last 60 s, mean (alwaysOn.idle.cpuM, 03-alwayson-p1, 05-alwayson-p2)"
+  },
+  "aonIdleMemMi": {
+   "value": 15.22,
+   "kind": "measured",
+   "source": "always-on pod working set with no turn in the last 60 s, after sessions accumulated (alwaysOn.idle.wsMi, 03-alwayson-p1, 05-alwayson-p2)"
+  },
+  "aonActiveMemMi": {
+   "value": 21.208,
+   "kind": "measured",
+   "source": "always-on pod working set while a turn is in flight, p95 (alwaysOn.active.wsMi, 03-alwayson-p1, 05-alwayson-p2)"
+  },
+  "aonCpuSecondsPerTurn": {
+   "value": 0.01,
+   "kind": "measured",
+   "source": "CPU-seconds the agent pods burned per turn above their idle rate (alwaysOn.cpu, 03-alwayson-p1, 05-alwayson-p2)"
+  },
+  "workerEmptyCpuM": {
+   "value": 1.1,
+   "kind": "measured",
+   "source": "worker pod with no actor, p50 (01-idle substrate.workerUseByPod)"
+  },
+  "workerEmptyMemMi": {
+   "value": 20.2,
+   "kind": "measured",
+   "source": "worker pod working set with no actor, p50 (01-idle); a worker that ran actors can keep 150+ MiB of gVisor memory afterwards"
+  },
+  "actorActiveMemMi": {
+   "value": 56.4,
+   "kind": "measured",
+   "source": "largest per-actor increase of a worker's working set (p95 with 1 actor minus p50 with 0, or max with 2 halved), over 6 pod observations in 02-substrate-p1-w3, 04-substrate-p2-w3"
+  },
+  "workerCpuSecondsPerTurn": {
+   "value": 0.586,
+   "kind": "measured",
+   "source": "worker pod CPU-seconds per turn, restore + run + checkpoint inside gVisor (substrate.cpuSecondsPerTurn, 02-substrate-p1-w3, 04-substrate-p2-w3)"
+  },
+  "substrateMeanTurnS": {
+   "value": 2.876,
+   "kind": "measured",
+   "source": "mean turn latency on Substrate (turns.latencyMs.mean, 02-substrate-p1-w3, 04-substrate-p2-w3)"
+  },
+  "actorActiveCpuM": {
+   "value": 203.598,
+   "kind": "measured",
+   "source": "workerCpuSecondsPerTurn ÷ substrateMeanTurnS: average CPU of a worker slot while it holds an actor"
+  },
+  "cpIdleCpuM": {
+   "value": 24.545,
+   "kind": "measured",
+   "source": "Substrate control plane (ate-system minus atelet), mean with no Substrate turns (03-alwayson-p1, 05-alwayson-p2, 06-alwayson-python-p2, 09-alwayson-seq)"
+  },
+  "cpIdleMemMi": {
+   "value": 565.243,
+   "kind": "measured",
+   "source": "Substrate control plane working set under load, mean (02-substrate-p1-w3, 04-substrate-p2-w3)"
+  },
+  "cpCpuSecondsPerTurn": {
+   "value": 0.336,
+   "kind": "measured",
+   "source": "Substrate control plane CPU-seconds per turn above its idle rate (02-substrate-p1-w3, 04-substrate-p2-w3; idle from 03-alwayson-p1, 05-alwayson-p2, 06-alwayson-python-p2, 09-alwayson-seq)"
+  },
+  "ateletIdleCpuM": {
+   "value": 1.339,
+   "kind": "measured",
+   "source": "atelet DaemonSet pod, mean with no Substrate turns (03-alwayson-p1, 05-alwayson-p2, 06-alwayson-python-p2, 09-alwayson-seq)"
+  },
+  "ateletMemMi": {
+   "value": 91.925,
+   "kind": "measured",
+   "source": "atelet working set under load, mean (02-substrate-p1-w3, 04-substrate-p2-w3)"
+  },
+  "ateletCpuSecondsPerTurn": {
+   "value": 0.024,
+   "kind": "measured",
+   "source": "atelet CPU-seconds per turn above its idle rate (02-substrate-p1-w3, 04-substrate-p2-w3; idle from 03-alwayson-p1, 05-alwayson-p2, 06-alwayson-python-p2, 09-alwayson-seq)"
+  },
+  "kagentControllerCpuSecondsPerTurnSubstrate": {
+   "value": 0.371,
+   "kind": "measured",
+   "source": "kagent controller + postgres + UI CPU-seconds per turn on the Substrate path (A2A gateway, sessions, tasks); reported, not in either model total (02-substrate-p1-w3, 04-substrate-p2-w3)"
+  },
+  "aonPyIdleCpuM": {
+   "value": 1.3,
+   "kind": "measured",
+   "source": "Python runtime (kagent 0.10.5 app image): pods with no turn in the last 60 s, mean (alwaysOn.idle.cpuM, 06-alwayson-python-p2)"
+  },
+  "aonPyIdleMemMi": {
+   "value": 236.6,
+   "kind": "measured",
+   "source": "Python runtime: pod working set with no turn in the last 60 s (alwaysOn.idle.wsMi, 06-alwayson-python-p2)"
+  },
+  "aonPyActiveMemMi": {
+   "value": 245.7,
+   "kind": "measured",
+   "source": "Python runtime: pod working set while a turn is in flight, p95 (alwaysOn.active.wsMi, 06-alwayson-python-p2)"
+  },
+  "aonPyCpuSecondsPerTurn": {
+   "value": 0.048,
+   "kind": "measured",
+   "source": "Python runtime: CPU-seconds per turn above the idle rate (alwaysOn.cpu, 06-alwayson-python-p2)"
+  }
+ },
+ "substrateFixed": {
+  "controlPlaneRequestCpuM": {
+   "value": 460,
+   "kind": "config",
+   "source": "sum of ate-system pod requests except atelet: ate-api-server, k8s-credential-provider, ate-controller, rustfs, atenet-egress, ate-idp-server, ate-api-server, atenet-router, ate-idp-server (01-idle pod-specs)"
+  },
+  "controlPlaneRequestMemMi": {
+   "value": 1216,
+   "kind": "config",
+   "source": "same pods"
+  },
+  "ateletRequestCpuM": {
+   "value": 50,
+   "kind": "config",
+   "source": "atelet DaemonSet pod requests (substrate-atelet 1.0.0 chart)"
+  },
+  "ateletRequestMemMi": {
+   "value": 256,
+   "kind": "config",
+   "source": "atelet DaemonSet pod requests"
+  },
+  "workerReserveMemMi": {
+   "value": 64,
+   "kind": "config",
+   "source": "the worker keeps 64 MiB for itself when it reports capacity (Substrate 1.0 worker capacity is its pod limits minus 64 MiB: limits 2 CPU / 2304Mi gave 2 slots of 1 CPU / 1Gi on the measured cluster)"
+  }
+ }
+}

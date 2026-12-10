@@ -1,0 +1,24 @@
+{
+ "mode": "always-on",
+ "run": "09-alwayson-seq",
+ "agents": [
+  "k8s-tutor"
+ ],
+ "aonPrefix": "aon",
+ "idleMeanS": 10,
+ "thinkMeanS": 15,
+ "turnsMean": 1,
+ "longShare": 0.5,
+ "durationS": 300,
+ "maxTurns": 30,
+ "pollActorsMs": 0,
+ "startedAt": "2026-12-10T17:39:57.949Z",
+ "context": "kind-substrate-day-ga",
+ "endedAt": "2026-12-10T17:44:08.633Z",
+ "elapsedS": 250.7,
+ "turnsStarted": 30,
+ "ok": 30,
+ "failed": 0,
+ "meanInFlight": 0.104,
+ "activeShare": 0.1037
+}

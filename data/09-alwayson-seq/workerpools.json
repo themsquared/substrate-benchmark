@@ -1,0 +1,155 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "ate.dev/v1",
+            "kind": "WorkerPool",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kagent",
+                    "meta.helm.sh/release-namespace": "kagent"
+                },
+                "creationTimestamp": "2026-11-06T18:53:07Z",
+                "generation": 58,
+                "labels": {
+                    "app.kubernetes.io/instance": "kagent",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "kagent",
+                    "app.kubernetes.io/part-of": "kagent",
+                    "app.kubernetes.io/version": "1.0.0-rc3",
+                    "helm.sh/chart": "kagent-1.0.0-rc3",
+                    "kagent.dev/worker-pool-name": "kagent-default",
+                    "kagent.dev/worker-pool-namespace": "kagent"
+                },
+                "name": "kagent-default",
+                "namespace": "kagent",
+                "resourceVersion": "1403423",
+                "uid": "ba36b919-e5ed-4a8a-8811-2fc0320af6b1"
+            },
+            "spec": {
+                "replicas": 2,
+                "sandboxClasses": [
+                    {
+                        "configRef": {
+                            "name": "gvisor-default"
+                        },
+                        "name": "gvisor"
+                    }
+                ],
+                "template": {
+                    "resources": {
+                        "limits": {
+                            "cpu": "2",
+                            "memory": "2304Mi"
+                        },
+                        "requests": {
+                            "cpu": "250m",
+                            "memory": "512Mi"
+                        }
+                    },
+                    "serviceAccountName": "kagent-default"
+                },
+                "workerImage": "ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.0"
+            },
+            "status": {
+                "readyReplicas": 2,
+                "replicas": 2,
+                "sandboxClasses": [
+                    {
+                        "conditions": [
+                            {
+                                "lastTransitionTime": "2026-11-06T18:53:07Z",
+                                "message": "resolved to SandboxConfig \"gvisor-default\"",
+                                "observedGeneration": 58,
+                                "reason": "Resolved",
+                                "status": "True",
+                                "type": "Resolved"
+                            }
+                        ],
+                        "configRef": {
+                            "name": "gvisor-default"
+                        },
+                        "name": "gvisor"
+                    }
+                ],
+                "selector": "ate.dev/worker-pool=kagent-default"
+            }
+        },
+        {
+            "apiVersion": "ate.dev/v1",
+            "kind": "WorkerPool",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"ate.dev/v1\",\"kind\":\"WorkerPool\",\"metadata\":{\"annotations\":{},\"labels\":{\"demo\":\"substrate-scope\",\"kagent.dev/worker-pool-name\":\"kagent-oncall\",\"kagent.dev/worker-pool-namespace\":\"kagent\",\"scope.demo/pool\":\"oncall\"},\"name\":\"kagent-oncall\",\"namespace\":\"kagent\"},\"spec\":{\"replicas\":1,\"sandboxClasses\":[{\"configRef\":{\"name\":\"gvisor-default\"},\"name\":\"gvisor\"}],\"template\":{\"labels\":{\"scope.demo/pool\":\"oncall\"},\"resources\":{\"limits\":{\"cpu\":\"2\",\"memory\":\"2304Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"512Mi\"}},\"serviceAccountName\":\"kagent-default\"},\"workerImage\":\"ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.0\"}}\n"
+                },
+                "creationTimestamp": "2026-11-06T18:55:04Z",
+                "generation": 11,
+                "labels": {
+                    "demo": "substrate-scope",
+                    "kagent.dev/worker-pool-name": "kagent-oncall",
+                    "kagent.dev/worker-pool-namespace": "kagent",
+                    "scope.demo/pool": "oncall"
+                },
+                "name": "kagent-oncall",
+                "namespace": "kagent",
+                "resourceVersion": "1392643",
+                "uid": "a77bdeb4-9a52-4867-8cb4-75a0323db8bd"
+            },
+            "spec": {
+                "replicas": 1,
+                "sandboxClasses": [
+                    {
+                        "configRef": {
+                            "name": "gvisor-default"
+                        },
+                        "name": "gvisor"
+                    }
+                ],
+                "template": {
+                    "labels": {
+                        "scope.demo/pool": "oncall"
+                    },
+                    "resources": {
+                        "limits": {
+                            "cpu": "2",
+                            "memory": "2304Mi"
+                        },
+                        "requests": {
+                            "cpu": "250m",
+                            "memory": "512Mi"
+                        }
+                    },
+                    "serviceAccountName": "kagent-default"
+                },
+                "workerImage": "ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.0"
+            },
+            "status": {
+                "readyReplicas": 1,
+                "replicas": 1,
+                "sandboxClasses": [
+                    {
+                        "conditions": [
+                            {
+                                "lastTransitionTime": "2026-11-06T18:55:04Z",
+                                "message": "resolved to SandboxConfig \"gvisor-default\"",
+                                "observedGeneration": 11,
+                                "reason": "Resolved",
+                                "status": "True",
+                                "type": "Resolved"
+                            }
+                        ],
+                        "configRef": {
+                            "name": "gvisor-default"
+                        },
+                        "name": "gvisor"
+                    }
+                ],
+                "selector": "ate.dev/worker-pool=kagent-oncall"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,0 +1,33 @@
+# helm releases
+kagent	kagent	kagent-1.0.0-rc3	
+kagent	kagent-crds	kagent-crds-1.0.0-rc3	
+ate-system	substrate	substrate-1.0.0	v1.0.0
+ate-system	substrate-atelet	substrate-atelet-1.0.0	v1.0.0
+ate-system	substrate-crds	substrate-crds-1.0.0	v1.0.0
+podcertificate-controller-system	substrate-podcert	substrate-podcert-1.0.0	v1.0.0
+# images
+amazon/aws-cli:2.38.5@sha256:c8156a0e74e13929a42d7e60f0d4e14e7d28d980cd21822505d4bff80e5460c1
+cr.agentgateway.dev/agentgateway:v1.7.0@sha256:60216aafb03d37f94e952ff3d51d2f630a65b10ecaebdc0a864882f92610c45b
+ghcr.io/kagent-dev/substrate/ate-idp-server:v1.0.0
+ghcr.io/kagent-dev/substrate/ateapi:v1.0.0
+ghcr.io/kagent-dev/substrate/atecontroller:v1.0.0
+ghcr.io/kagent-dev/substrate/atelet:v1.0.0
+ghcr.io/kagent-dev/substrate/kubernetes-secrets:v1.0.0
+rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b
+cloudflare/cloudflared:2026.9.3@sha256:072c067d25ccbe61d46e18f0d0723255f2bb5304f7317caa95b27031520ff92c
+ghcr.io/kagent-dev/kagent/controller:1.0.0-rc3
+ghcr.io/kagent-dev/kagent/golang-adk:0.10.5
+ghcr.io/kagent-dev/kagent/tools:0.3.0
+ghcr.io/kagent-dev/kagent/ui:1.0.0-rc3
+ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.0
+node:22-alpine
+postgres:18-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15
+# kagent harness image
+ghcr.io/kagent-dev/kagent/golang-adk@sha256:51859027b42b704c8f443876ef5155ace2f411752f297e5cb43e04d9b91545b7
+# node
+substrate-day-ga-control-plane kubelet v1.37.0 runtime containerd://2.3.4 kernel 7.0.14-linuxkit arch arm64 allocatable cpu=12 mem=32810676Ki
+# docker host
+Docker 29.10.1, Docker Desktop, 12 CPUs, 33598132224 bytes
+# runtimeDefaults
+  cpu: "1"
+  memory: 1Gi

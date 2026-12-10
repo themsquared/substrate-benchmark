@@ -1,0 +1,28 @@
+{
+ "mode": "always-on",
+ "run": "03-alwayson-p1",
+ "agents": [
+  "capacity-planner",
+  "cert-warden",
+  "chaos-probe",
+  "cost-warden",
+  "doc-curator",
+  "drift-sentinel",
+  "incident-scribe",
+  "k8s-tutor",
+  "log-whisperer",
+  "patch-smith",
+  "postmortem-coach",
+  "release-notary",
+  "slo-auditor"
+ ],
+ "idleMeanS": 55,
+ "thinkMeanS": 15,
+ "turnsMean": 3,
+ "longShare": 0.5,
+ "durationS": 720,
+ "maxTurns": 500,
+ "pollActorsMs": 0,
+ "startedAt": "2026-12-10T16:32:22.421Z",
+ "context": "kind-substrate-day-ga"
+}
